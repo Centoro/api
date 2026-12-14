@@ -1,7 +1,3 @@
-
----
-
-### ```java:WebsitePriceList.java
 package com.centoro.api.entities;
 
 import jakarta.persistence.*;
@@ -9,24 +5,31 @@ import java.util.Date;
 import java.util.Objects;
 
 @Entity
-@Table(name = "website_price_list")
-public class WebsitePriceList {
+@Table(name = "website_stats")
+public class WebsiteStats {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "price_list_id", unique = true, nullable = false, length = 50)
-    private String priceListId;
+    @Column(name = "stats_id", unique = true, nullable = false, length = 50)
+    private String statsId;
 
     @Column(nullable = false)
-    private String service;
+    private Integer visitors = 0;
 
-    @Column(columnDefinition = "DECIMAL(18,2)")
-    private Double price = 0.0;
+    @Column(nullable = false)
+    private Integer downloads = 0;
 
-    @Column(length = 50)
-    private String type = "project";
+    @Column(name = "conversion_rate")
+    private Double conversionRate = 0.0;
+
+    @Column(name = "top_country", length = 100)
+    private String topCountry;
+
+    @Column(name = "date")
+    @Temporal(TemporalType.DATE)
+    private Date date;
 
     @Column(name = "created_at")
     @Temporal(TemporalType.TIMESTAMP)
@@ -36,23 +39,21 @@ public class WebsitePriceList {
     @Temporal(TemporalType.TIMESTAMP)
     private Date updatedAt;
 
-    @Column(name = "deleted_at")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date deletedAt;
-
-    public WebsitePriceList() {
+    public WebsiteStats() {
     }
 
-    public WebsitePriceList(Long id, String priceListId, String service, Double price,
-                            String type, Date createdAt, Date updatedAt, Date deletedAt) {
+    public WebsiteStats(Long id, String statsId, Integer visitors, Integer downloads,
+                        Double conversionRate, String topCountry, Date date,
+                        Date createdAt, Date updatedAt) {
         this.id = id;
-        this.priceListId = priceListId;
-        this.service = service;
-        this.price = price;
-        this.type = type;
+        this.statsId = statsId;
+        this.visitors = visitors;
+        this.downloads = downloads;
+        this.conversionRate = conversionRate;
+        this.topCountry = topCountry;
+        this.date = date;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.deletedAt = deletedAt;
     }
 
     @PrePersist
@@ -75,36 +76,52 @@ public class WebsitePriceList {
         this.id = id;
     }
 
-    public String getPriceListId() {
-        return priceListId;
+    public String getStatsId() {
+        return statsId;
     }
 
-    public void setPriceListId(String priceListId) {
-        this.priceListId = priceListId;
+    public void setStatsId(String statsId) {
+        this.statsId = statsId;
     }
 
-    public String getService() {
-        return service;
+    public Integer getVisitors() {
+        return visitors;
     }
 
-    public void setService(String service) {
-        this.service = service;
+    public void setVisitors(Integer visitors) {
+        this.visitors = visitors;
     }
 
-    public Double getPrice() {
-        return price;
+    public Integer getDownloads() {
+        return downloads;
     }
 
-    public void setPrice(Double price) {
-        this.price = price;
+    public void setDownloads(Integer downloads) {
+        this.downloads = downloads;
     }
 
-    public String getType() {
-        return type;
+    public Double getConversionRate() {
+        return conversionRate;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setConversionRate(Double conversionRate) {
+        this.conversionRate = conversionRate;
+    }
+
+    public String getTopCountry() {
+        return topCountry;
+    }
+
+    public void setTopCountry(String topCountry) {
+        this.topCountry = topCountry;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
     }
 
     public Date getCreatedAt() {
@@ -123,38 +140,31 @@ public class WebsitePriceList {
         this.updatedAt = updatedAt;
     }
 
-    public Date getDeletedAt() {
-        return deletedAt;
-    }
-
-    public void setDeletedAt(Date deletedAt) {
-        this.deletedAt = deletedAt;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof WebsitePriceList)) return false;
-        WebsitePriceList that = (WebsitePriceList) o;
-        return Objects.equals(priceListId, that.priceListId);
+        if (!(o instanceof WebsiteStats)) return false;
+        WebsiteStats that = (WebsiteStats) o;
+        return Objects.equals(statsId, that.statsId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(priceListId);
+        return Objects.hash(statsId);
     }
 
     @Override
     public String toString() {
-        return "WebsitePriceList{" +
+        return "WebsiteStats{" +
                 "id=" + id +
-                ", priceListId='" + priceListId + '\'' +
-                ", service='" + service + '\'' +
-                ", price=" + price +
-                ", type='" + type + '\'' +
+                ", statsId='" + statsId + '\'' +
+                ", visitors=" + visitors +
+                ", downloads=" + downloads +
+                ", conversionRate=" + conversionRate +
+                ", topCountry='" + topCountry + '\'' +
+                ", date=" + date +
                 ", createdAt=" + createdAt +
                 ", updatedAt=" + updatedAt +
-                ", deletedAt=" + deletedAt +
                 '}';
     }
 }
