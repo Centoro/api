@@ -24,6 +24,12 @@ public class WebsitePriceList {
     @Column(name = "currency", length = 10)
     private String currency;
 
+    @Column(name = "type", length = 100)
+    private String type;
+
+    @Column(name = "service", length = 255)
+    private String service;
+
     @Column(name = "description", length = 1000)
     private String description;
 
@@ -46,13 +52,16 @@ public class WebsitePriceList {
     }
 
     public WebsitePriceList(Long id, String priceListId, String name, Double price,
-                            String currency, String description, Boolean active,
+                            String currency, String type, String service,
+                            String description, Boolean active,
                             Date createdAt, Date updatedAt, Date deletedAt) {
         this.id = id;
         this.priceListId = priceListId;
         this.name = name;
         this.price = price;
         this.currency = currency;
+        this.type = type;
+        this.service = service;
         this.description = description;
         this.active = active;
         this.createdAt = createdAt;
@@ -110,6 +119,22 @@ public class WebsitePriceList {
 
     public void setCurrency(String currency) {
         this.currency = currency;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getService() {
+        return service;
+    }
+
+    public void setService(String service) {
+        this.service = service;
     }
 
     public String getDescription() {
@@ -173,6 +198,8 @@ public class WebsitePriceList {
                 ", name='" + name + '\'' +
                 ", price=" + price +
                 ", currency='" + currency + '\'' +
+                ", type='" + type + '\'' +
+                ", service='" + service + '\'' +
                 ", description='" + description + '\'' +
                 ", active=" + active +
                 ", createdAt=" + createdAt +
