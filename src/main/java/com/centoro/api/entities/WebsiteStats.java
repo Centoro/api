@@ -1,7 +1,3 @@
-
----
-
-### ```java:WebsiteStats.java
 package com.centoro.api.entities;
 
 import jakarta.persistence.*;
