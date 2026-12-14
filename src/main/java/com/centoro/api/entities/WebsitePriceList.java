@@ -5,31 +5,30 @@ import java.util.Date;
 import java.util.Objects;
 
 @Entity
-@Table(name = "website_stats")
-public class WebsiteStats {
+@Table(name = "website_price_list")
+public class WebsitePriceList {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "stats_id", unique = true, nullable = false, length = 50)
-    private String statsId;
+    @Column(name = "price_list_id", unique = true, nullable = false, length = 50)
+    private String priceListId;
 
-    @Column(nullable = false)
-    private Integer visitors = 0;
+    @Column(nullable = false, length = 255)
+    private String name;
 
-    @Column(nullable = false)
-    private Integer downloads = 0;
+    @Column(name = "price", nullable = false)
+    private Double price = 0.0;
 
-    @Column(name = "conversion_rate")
-    private Double conversionRate = 0.0;
+    @Column(name = "currency", length = 10)
+    private String currency;
 
-    @Column(name = "top_country", length = 100)
-    private String topCountry;
+    @Column(name = "description", length = 1000)
+    private String description;
 
-    @Column(name = "date")
-    @Temporal(TemporalType.DATE)
-    private Date date;
+    @Column(name = "active")
+    private Boolean active = true;
 
     @Column(name = "created_at")
     @Temporal(TemporalType.TIMESTAMP)
@@ -39,21 +38,26 @@ public class WebsiteStats {
     @Temporal(TemporalType.TIMESTAMP)
     private Date updatedAt;
 
-    public WebsiteStats() {
+    @Column(name = "deleted_at")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date deletedAt;
+
+    public WebsitePriceList() {
     }
 
-    public WebsiteStats(Long id, String statsId, Integer visitors, Integer downloads,
-                        Double conversionRate, String topCountry, Date date,
-                        Date createdAt, Date updatedAt) {
+    public WebsitePriceList(Long id, String priceListId, String name, Double price,
+                            String currency, String description, Boolean active,
+                            Date createdAt, Date updatedAt, Date deletedAt) {
         this.id = id;
-        this.statsId = statsId;
-        this.visitors = visitors;
-        this.downloads = downloads;
-        this.conversionRate = conversionRate;
-        this.topCountry = topCountry;
-        this.date = date;
+        this.priceListId = priceListId;
+        this.name = name;
+        this.price = price;
+        this.currency = currency;
+        this.description = description;
+        this.active = active;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+        this.deletedAt = deletedAt;
     }
 
     @PrePersist
@@ -76,52 +80,52 @@ public class WebsiteStats {
         this.id = id;
     }
 
-    public String getStatsId() {
-        return statsId;
+    public String getPriceListId() {
+        return priceListId;
     }
 
-    public void setStatsId(String statsId) {
-        this.statsId = statsId;
+    public void setPriceListId(String priceListId) {
+        this.priceListId = priceListId;
     }
 
-    public Integer getVisitors() {
-        return visitors;
+    public String getName() {
+        return name;
     }
 
-    public void setVisitors(Integer visitors) {
-        this.visitors = visitors;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public Integer getDownloads() {
-        return downloads;
+    public Double getPrice() {
+        return price;
     }
 
-    public void setDownloads(Integer downloads) {
-        this.downloads = downloads;
+    public void setPrice(Double price) {
+        this.price = price;
     }
 
-    public Double getConversionRate() {
-        return conversionRate;
+    public String getCurrency() {
+        return currency;
     }
 
-    public void setConversionRate(Double conversionRate) {
-        this.conversionRate = conversionRate;
+    public void setCurrency(String currency) {
+        this.currency = currency;
     }
 
-    public String getTopCountry() {
-        return topCountry;
+    public String getDescription() {
+        return description;
     }
 
-    public void setTopCountry(String topCountry) {
-        this.topCountry = topCountry;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    public Date getDate() {
-        return date;
+    public Boolean getActive() {
+        return active;
     }
 
-    public void setDate(Date date) {
-        this.date = date;
+    public void setActive(Boolean active) {
+        this.active = active;
     }
 
     public Date getCreatedAt() {
@@ -140,31 +144,40 @@ public class WebsiteStats {
         this.updatedAt = updatedAt;
     }
 
+    public Date getDeletedAt() {
+        return deletedAt;
+    }
+
+    public void setDeletedAt(Date deletedAt) {
+        this.deletedAt = deletedAt;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof WebsiteStats)) return false;
-        WebsiteStats that = (WebsiteStats) o;
-        return Objects.equals(statsId, that.statsId);
+        if (!(o instanceof WebsitePriceList)) return false;
+        WebsitePriceList that = (WebsitePriceList) o;
+        return Objects.equals(priceListId, that.priceListId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(statsId);
+        return Objects.hash(priceListId);
     }
 
     @Override
     public String toString() {
-        return "WebsiteStats{" +
+        return "WebsitePriceList{" +
                 "id=" + id +
-                ", statsId='" + statsId + '\'' +
-                ", visitors=" + visitors +
-                ", downloads=" + downloads +
-                ", conversionRate=" + conversionRate +
-                ", topCountry='" + topCountry + '\'' +
-                ", date=" + date +
+                ", priceListId='" + priceListId + '\'' +
+                ", name='" + name + '\'' +
+                ", price=" + price +
+                ", currency='" + currency + '\'' +
+                ", description='" + description + '\'' +
+                ", active=" + active +
                 ", createdAt=" + createdAt +
                 ", updatedAt=" + updatedAt +
+                ", deletedAt=" + deletedAt +
                 '}';
     }
 }
